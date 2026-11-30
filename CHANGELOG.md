@@ -3,6 +3,21 @@
 The AMP template's versions. Each one raises `Meta.ConfigVersion` in `swatted.kvp`; after the merge, AMP takes it with
 **Fetch** and the instance's **Update** (README, step 11).
 
+## [6] – 2026-11-30
+
+### Removed
+
+- **Maximaler RAM** (`--max-ram`): the server only watched this soft limit; what caps its memory is AMP's container
+  memory limit (README, step 7). An instance updated to this version no longer passes `--max-ram`, so the server runs
+  without the soft limit; `status` still shows its RAM on Linux.
+- **UPnP** (`--upnp`, `{{upnp}}` in `App.CommandLineArgs`): it did not help in AMP. From the Docker container the
+  request does not reach the router, and where it did, the server removed the port mapping when it stopped - with sleep
+  mode on (the default) nobody from the internet could wake it. A server at home needs a port forward in the router.
+
+### Changed
+
+- README: the settings (step 4), a server at home (step 5), step 7 without the RAM limit.
+
 ## [5] – 2026-11-14
 
 Best with a Swatted server build from 0.11.0 on that names its memory manager in the log (the branch
