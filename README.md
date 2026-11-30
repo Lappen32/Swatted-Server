@@ -10,14 +10,14 @@ guide quotes them as they appear, with their meaning next to them.
 | File | Contents |
 |---|---|
 | `swatted.kvp` | program, command line, stop command `quit`, detection of "Server bereit" (ready), joins and leaves, sleep mode, jemalloc |
-| `swattedconfig.json` | the settings in AMP: Server (with the RAM limit), Einsatz (mission), Download |
+| `swattedconfig.json` | the settings in AMP: Server, Einsatz (mission), Download |
 | `swattedports.json` | UDP port 47250 |
 | `swattedupdates.json` | "Update": fetch the server archive from your download address and unpack it |
 | `swattedmetaconfig.json` | empty (the server has no config file) |
 | `manifest.json` | identifies this template repository `Lappen32/Swatted-Server` (see step 2) |
 | `CHANGELOG.md` | the template's versions (`Meta.ConfigVersion`) |
 
-**Status:** server start, console, log, the RAM limit and a game against bots are tested locally
+**Status:** server start, console, log and a game against bots are tested locally
 (`tests/dedicated_server_test` in the game's repository, also with the exported Windows build; the template last
 checked against game 0.12.0). On AMP 2.8 (Linux, Docker) start, console and stop work; sleep mode (on again in
 template version 4) is not tried there yet. jemalloc (template version 5) is measured with the exported Linux build,
@@ -67,9 +67,9 @@ Under **Configuration → Swatted**:
 | Plätze | player slots (2–4) |
 | Öffentliche Adresse | optional, the public IPv4: the log then also shows a 6-character lobby code |
 | Einstellungen sperren | on = only the server sets map and mission; off = the lobby leader picks them in the game |
-| UPnP | only for a server at home behind a router: opens the port there |
 | Zurück zur Lobby nach | seconds after a mission until everyone is back in the lobby, unless the leader chooses first (0 = never) |
-| Maximaler RAM | the most memory the server should use, in MB; 0 = no limit (see step 7) |
+
+How much memory the server may use is set by AMP's container memory limit, not here (step 7).
 
 **Einsatz** (mission): the lobby's starting values – Karte (map: `practice` or `random`), Einsatz (mode: Jagd = hunt,
 Bombe = bomb, Geiseln = hostages), Gegner (enemies), Stärke (skill), Tageszeit (time of day), Jahreszeit (season),
@@ -90,6 +90,10 @@ counts the players who join or leave.
 
 The port is **UDP 47250**. AMP shows it under **Network** and can change it. This UDP port must be open in the
 server's firewall (and, for a server at home, in the router).
+
+**A server at home:** forward the UDP port in the router yourself. The template does not ask the router by UPnP (it
+did up to template version 5): from AMP's Docker container the request does not reach the router, and where it did,
+the server took the port back when it stopped - so while it sleeps (step 6) nobody from the internet could wake it.
 
 ## 6. Sleep mode
 
@@ -116,21 +120,14 @@ stops the server and listens on its UDP port itself. While the server sleeps it 
 * **Settings:** switching sleep off, the delays and "sleep on start" are AMP's own settings of the instance (its sleep
   mode section). With sleep off the server keeps running; an empty lobby costs little CPU but its RAM (about 400 MB).
 
-## 7. RAM limit and jemalloc
+## 7. RAM and jemalloc
 
-**Maximaler RAM** (MB) is passed as `--max-ram`. A Godot game cannot cap its own memory, so the limit is soft - the
-server watches itself:
+The template has no RAM setting (up to version 5 it had **Maximaler RAM**, a soft limit the server only watched). The
+limit that counts is AMP's container memory limit (see "Hard limit" below).
 
-* Every 5 seconds it reads its memory (Linux: the resident memory, Windows: the working set). The console's `status`
-  shows it: `RAM 350 MB (Grenze 512 MB, Spitze 360 MB)` (limit, highest so far).
-* At the start the log names the memory manager - `Speicherverwaltung: jemalloc (gibt freien Speicher ans System
-  zurück).` (jemalloc, gives free memory back to the system) - and the limit: `RAM-Grenze: 512 MB (der leere Server
-  belegt 191 MB).` (the empty server's use). If the limit leaves too little room for missions, it says so: `Warnung:
-  Für Einsätze ist die RAM-Grenze knapp – besser mindestens 512 MB.` (the limit is tight, better at least …).
-* From 90 % of the limit, a running mission keeps only 100 objects on the server's floor, above the limit only 15
-  (spent cases, magazines, shards, rubble - nobody sees the server's floor; the players keep theirs).
-* Above the limit the log warns: `Warnung: RAM-Grenze überschritten – 540 von 512 MB.` (limit exceeded). The server
-  keeps running.
+* On Linux the console's `status` shows the server's memory (its resident memory): `RAM 350 MB`.
+* At the start the log names the memory manager: `Speicherverwaltung: jemalloc (gibt freien Speicher ans System
+  zurück).` (jemalloc, gives free memory back to the system).
 * The server paints no floor or wall textures (nobody sees them): that saves about 50 - 70 MB in a mission.
 
 **jemalloc** (template version 5): on Linux the server runs with the memory manager jemalloc. AMP installs the

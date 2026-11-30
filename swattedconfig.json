@@ -76,22 +76,6 @@
         }
     },
     {
-        "DisplayName": "UPnP",
-        "Category": "Swatted:stadia_controller",
-        "Subcategory": "Server:dns:1",
-        "Description": "Nur für einen Server zu Hause hinter einem Router: den Router per UPnP bitten, den UDP-Port zu öffnen. Auf gemieteten Servern aus lassen",
-        "Keywords": "upnp,router,port",
-        "FieldName": "upnp",
-        "InputType": "checkbox",
-        "ParamFieldName": "upnp",
-        "IncludeInCommandLine": false,
-        "DefaultValue": "",
-        "EnumValues": {
-            "False": "",
-            "True": "--upnp "
-        }
-    },
-    {
         "DisplayName": "Zurück zur Lobby nach",
         "Category": "Swatted:stadia_controller",
         "Subcategory": "Server:dns:1",
@@ -106,23 +90,6 @@
         "IncludeInCommandLine": true,
         "DefaultValue": "90",
         "Placeholder": "90",
-        "EnumValues": {}
-    },
-    {
-        "DisplayName": "Maximaler RAM",
-        "Category": "Swatted:stadia_controller",
-        "Subcategory": "Server:dns:1",
-        "Description": "So viel Arbeitsspeicher soll der Server höchstens belegen (MB, 0 = keine Grenze). Wird es knapp, behält er im Einsatz weniger Objekte am Boden, darüber warnt die Konsole; „status“ zeigt den Verbrauch. Unter Linux mit jemalloc braucht der leere Server etwa 200 MB, ein Einsatz rund 350 – 430 MB; 512 MB reichen. Eine harte Grenze ist das Speicherlimit des Containers (Instanz bearbeiten)",
-        "Keywords": "ram,memory,speicher,arbeitsspeicher,limit",
-        "FieldName": "maxram",
-        "InputType": "number",
-        "MinValue": "0",
-        "MaxValue": "65536",
-        "Suffix": "MB",
-        "ParamFieldName": "max-ram",
-        "IncludeInCommandLine": true,
-        "DefaultValue": "0",
-        "Placeholder": "0",
         "EnumValues": {}
     },
     {
