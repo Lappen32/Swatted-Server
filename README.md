@@ -14,6 +14,7 @@ guide quotes them as they appear, with their meaning next to them.
 | `swattedports.json` | UDP port 47250 |
 | `swattedupdates.json` | "Update": fetch the server archive from your download address and unpack it |
 | `swattedmetaconfig.json` | empty (the server has no config file) |
+| `swatted-tile.jpg` | the background image of the Swatted tile in AMP: the Swatted banner (`Meta.DisplayImageSource`, loaded from GitHub) |
 | `manifest.json` | identifies this template repository `Lappen32/Swatted-Server` (see step 2) |
 | `CHANGELOG.md` | the template's versions (`Meta.ConfigVersion`) |
 
