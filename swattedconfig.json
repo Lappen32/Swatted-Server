@@ -48,7 +48,7 @@
         "DisplayName": "Öffentliche Adresse",
         "Category": "Swatted:stadia_controller",
         "Subcategory": "Server:dns:1",
-        "Description": "Optional: die IPv4-Adresse, unter der die Spieler den Server erreichen. Dann zeigt das Server-Log auch einen 6-stelligen Lobby-Code (nur bei den Ports 47250, 47252, 47254, 47256)",
+        "Description": "Optional: die IPv4-Adresse, unter der die Spieler den Server erreichen. Dann zeigt das Server-Log auch einen Lobby-Code, bei den Ports 47250 bis 47505 (6 Zeichen auf 47250, 47252, 47254, 47256, sonst 7; ab Spielversion 0.13.0)",
         "Keywords": "address,ip,adresse,code",
         "FieldName": "address",
         "InputType": "text",

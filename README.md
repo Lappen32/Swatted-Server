@@ -11,7 +11,7 @@ guide quotes them as they appear, with their meaning next to them.
 |---|---|
 | `swatted.kvp` | program, command line, stop command `quit`, detection of "Server bereit" (ready), joins and leaves, sleep mode, jemalloc |
 | `swattedconfig.json` | the settings in AMP: Server, Einsatz (mission), Download |
-| `swattedports.json` | UDP port 47250 |
+| `swattedports.json` | UDP port 47250 (a further instance gets the next free one, step 5) |
 | `swattedupdates.json` | "Update": fetch the server archive from your download address and unpack it |
 | `swattedmetaconfig.json` | empty (the server has no config file) |
 | `manifest.json` | identifies this template repository `Lappen32/Swatted-Server` (see step 2) |
@@ -19,7 +19,8 @@ guide quotes them as they appear, with their meaning next to them.
 
 **Status:** server start, console, log and a game against bots are tested locally
 (`tests/dedicated_server_test` in the game's repository, also with the exported Windows build; the template last
-checked against game 0.12.0). On AMP 2.8 (Linux, Docker) start, console and stop work; sleep mode (on again in
+checked against game 0.13.0, the branch `worktree-feat-amp-port-codes`: two servers on ports next to each other, a
+game joining the second by its 7-character code). On AMP 2.8 (Linux, Docker) start, console and stop work; sleep mode (on again in
 template version 4) is not tried there yet. jemalloc (template version 5) is measured with the exported Linux build,
 not yet in AMP's container.
 
@@ -65,7 +66,7 @@ Under **Configuration → Swatted**:
 | Servername | the server's name, shown at the top of the lobby |
 | Passwort | the password to join; empty = none |
 | Plätze | player slots (2–4) |
-| Öffentliche Adresse | optional, the public IPv4: the log then also shows a 6-character lobby code |
+| Öffentliche Adresse | optional, the public IPv4: the log then also shows a lobby code (step 8) |
 | Einstellungen sperren | on = only the server sets map and mission; off = the lobby leader picks them in the game |
 | Zurück zur Lobby nach | seconds after a mission until everyone is back in the lobby, unless the leader chooses first (0 = never) |
 
@@ -90,6 +91,12 @@ counts the players who join or leave.
 
 The port is **UDP 47250**. AMP shows it under **Network** and can change it. This UDP port must be open in the
 server's firewall (and, for a server at home, in the router).
+
+**Several instances:** each Swatted instance needs a port of its own. AMP gives every further instance the next free
+port (47251, 47252, ...); the line `Server bereit` in its console names it. From game version 0.13.0 on, servers on
+ports next to each other do not get in each other's way, and every port from 47250 to 47505 has a lobby code (step 8).
+An older server build may not start on the port right after another instance's (its LAN search held that port):
+update the server archive, or give the instances every second port (47250, 47252, ...).
 
 **A server at home:** forward the UDP port in the router yourself. The template does not ask the router by UPnP (it
 did up to template version 5): from AMP's Docker container the request does not reach the router, and where it did,
@@ -161,8 +168,13 @@ puppets at the same rate.
 
 ## 8. Playing
 
-In the game: **Multiplayer → Beitreten** (join), enter the server's `address:port` as the lobby code (e.g.
+In the game: **Multiplayer → Beitreten** (join), enter the server's lobby code or its `address:port` (e.g.
 `203.0.113.7:47250` or `swat.example.com:47250`) and the password. The server's name is shown at the top of the lobby.
+
+* **Lobby code:** with **Öffentliche Adresse** set, the console's line `Beitreten: Code ... oder ...` (join: code ... or
+  ...) gives it after the start. On the ports 47250, 47252, 47254 and 47256 it has 6 characters, on the other ports up
+  to 47505 7 characters (from game version 0.13.0 on; older games know only the 6-character ones). Upper and lower case
+  count. Any other port has no code: join with `address:port`.
 
 * **Lobby leader:** whoever has been in the lobby the longest is the lobby leader (marked "Leiter" in the list). The
   leader picks map and mission, can remove players, and after a mission chooses between restart, next map and lobby.
