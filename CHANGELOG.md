@@ -16,6 +16,8 @@ lobbies could not be found by a lobby code. The fix is in the game (version 0.13
 - The port's description: every instance needs its own; join by lobby code or `address:port`.
 - README: several instances (step 5), the lobby code (step 8).
 
+## [6] – 2026-11-30
+
 ### Removed
 
 - **Maximaler RAM** (`--max-ram`): the server only watched this soft limit; what caps its memory is AMP's container
