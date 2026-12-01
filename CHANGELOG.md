@@ -3,7 +3,7 @@
 The AMP template's versions. Each one raises `Meta.ConfigVersion` in `swatted.kvp`; after the merge, AMP takes it with
 **Fetch** and the instance's **Update** (README, step 11).
 
-## [7] – 2026-12-01
+## [8] – 2026-12-01
 
 Several Swatted instances in AMP: each one has another port (AMP gives a further instance the next free one), and their
 lobbies could not be found by a lobby code. The fix is in the game (version 0.13.0, branch
@@ -12,9 +12,19 @@ lobbies could not be found by a lobby code. The fix is in the game (version 0.13
 ### Changed
 
 - **Öffentliche Adresse:** the lobby code now covers the ports 47250 to 47505 - 6 characters on 47250, 47252, 47254
-  and 47256 as before, 7 on the others. Up to version 6 the setting named only the four.
+  and 47256 as before, 7 on the others. Up to version 7 the setting named only the four.
 - The port's description: every instance needs its own; join by lobby code or `address:port`.
 - README: several instances (step 5), the lobby code (step 8).
+
+## [7] – 2026-12-01
+
+### Added
+
+- **Tile image:** the Swatted tile in AMP (the application list and the instance's tile) shows the Swatted banner
+  (the title "SWATTED – Taktischer Top-Down-Shooter" beside a team breaching a room) as its background:
+  `Meta.DisplayImageSource` points to `swatted-tile.jpg` in this repository (1500 × 500, scaled down from the 3000 ×
+  1000 banner) instead of `none:`. AMP loads it from `raw.githubusercontent.com`, so it shows once this version is on
+  `main`.
 
 ## [6] – 2026-11-30
 
