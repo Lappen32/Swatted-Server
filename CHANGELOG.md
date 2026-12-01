@@ -3,6 +3,19 @@
 The AMP template's versions. Each one raises `Meta.ConfigVersion` in `swatted.kvp`; after the merge, AMP takes it with
 **Fetch** and the instance's **Update** (README, step 11).
 
+## [8] – 2026-12-01
+
+Several Swatted instances in AMP: each one has another port (AMP gives a further instance the next free one), and their
+lobbies could not be found by a lobby code. The fix is in the game (version 0.13.0, branch
+`worktree-feat-amp-port-codes`); the template only describes it - nothing changes in how AMP starts the server.
+
+### Changed
+
+- **Öffentliche Adresse:** the lobby code now covers the ports 47250 to 47505 - 6 characters on 47250, 47252, 47254
+  and 47256 as before, 7 on the others. Up to version 7 the setting named only the four.
+- The port's description: every instance needs its own; join by lobby code or `address:port`.
+- README: several instances (step 5), the lobby code (step 8).
+
 ## [7] – 2026-12-01
 
 ### Added

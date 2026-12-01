@@ -4,6 +4,6 @@
         "Port": 47250,
         "Ref": "GamePort",
         "Name": "Spiel-Port",
-        "Description": "UDP-Port, über den die Spieler beitreten (ENet). Im Spiel: Multiplayer → Beitreten → Adresse:Port"
+        "Description": "UDP-Port, über den die Spieler beitreten (ENet). Jede Instanz braucht ihren eigenen. Im Spiel: Multiplayer → Beitreten → Lobby-Code oder Adresse:Port"
     }
 ]
