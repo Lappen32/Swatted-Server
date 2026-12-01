@@ -3,6 +3,16 @@
 The AMP template's versions. Each one raises `Meta.ConfigVersion` in `swatted.kvp`; after the merge, AMP takes it with
 **Fetch** and the instance's **Update** (README, step 11).
 
+## [7] – 2026-12-01
+
+### Added
+
+- **Tile image:** the Swatted tile in AMP (the application list and the instance's tile) shows the Swatted banner
+  (the title "SWATTED – Taktischer Top-Down-Shooter" beside a team breaching a room) as its background:
+  `Meta.DisplayImageSource` points to `swatted-tile.jpg` in this repository (1500 × 500, scaled down from the 3000 ×
+  1000 banner) instead of `none:`. AMP loads it from `raw.githubusercontent.com`, so it shows once this version is on
+  `main`.
+
 ## [6] – 2026-11-30
 
 ### Removed
