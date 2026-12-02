@@ -32,7 +32,7 @@
         "DisplayName": "Plätze",
         "Category": "Swatted:stadia_controller",
         "Subcategory": "Server:dns:1",
-        "Description": "Höchstens so viele Spieler nimmt der Server auf (2 bis 4)",
+        "Description": "Höchstens so viele SWAT-Spieler nimmt der Server auf (2 bis 4). Die Terroristen-Spieler haben eigene Plätze (Terroristen-Plätze)",
         "Keywords": "max,players,spieler,plaetze",
         "FieldName": "maxplayers",
         "InputType": "number",
@@ -42,6 +42,22 @@
         "IncludeInCommandLine": true,
         "DefaultValue": "4",
         "Placeholder": "4",
+        "EnumValues": {}
+    },
+    {
+        "DisplayName": "Terroristen-Plätze",
+        "Category": "Swatted:stadia_controller",
+        "Subcategory": "Server:dns:1",
+        "Description": "Höchstens so viele Spieler auf der Terroristen-Seite nimmt der Server zusätzlich auf (0 bis 8, 0 = keine). Jeder ersetzt 3 Bots. Braucht eine Spielversion mit dieser Einstellung (nach 0.13.0); eine ältere meldet sie im Log als unbekannt und nimmt 8",
+        "Keywords": "terrorists,terroristen,plaetze",
+        "FieldName": "maxterrorists",
+        "InputType": "number",
+        "MinValue": "0",
+        "MaxValue": "8",
+        "ParamFieldName": "max-terrorists",
+        "IncludeInCommandLine": true,
+        "DefaultValue": "8",
+        "Placeholder": "8",
         "EnumValues": {}
     },
     {

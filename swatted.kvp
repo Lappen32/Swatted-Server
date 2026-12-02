@@ -1,5 +1,5 @@
 Meta.DisplayName=Swatted
-Meta.Description=Swatted - dedizierter Multiplayer-Server (Koop gegen Bots, bis 4 Spieler)
+Meta.Description=Swatted - dedizierter Multiplayer-Server (Koop gegen Bots, bis 4 SWAT- und 8 Terroristen-Spieler)
 Meta.OS=Windows, Linux
 Meta.AarchSupport=None
 Meta.Arch=x86_64
@@ -21,8 +21,8 @@ Meta.Prerequisites=[]
 Meta.ExtraContainerPackages=["libjemalloc2"]
 Meta.ConfigReleaseState=NotSpecified
 Meta.NoCommercialUsage=False
-Meta.ConfigVersion=8
-Meta.ReleaseNotes=Mehrere Swatted-Instanzen: der Lobby-Code gilt jetzt auch auf den Ports 47250 bis 47505 (7 Zeichen außer auf 47250, 47252, 47254, 47256); braucht Spielversion 0.13.0
+Meta.ConfigVersion=9
+Meta.ReleaseNotes=Terroristen-Spieler: neue Einstellung „Terroristen-Plätze“ (0 bis 8, 0 = keine), AMP zählt bis zu 12 Spieler; braucht eine Spielversion mit --max-terrorists (nach 0.13.0), ältere warnen nur
 Meta.BreakingReleaseNotes=
 Meta.AppConfigId=334b995a-cb56-49c4-801f-9a1659990928
 Meta.ImportableExtensions=[]
@@ -59,7 +59,7 @@ App.AdminPortRef=0
 App.PrimaryApplicationPortRef=GamePort
 App.UniversalSleepApplicationUDPPortRef=GamePort
 App.UniversalSleepSteamQueryPortRef=0
-App.MaxUsers=4
+App.MaxUsers=12
 App.UseRandomAdminPassword=False
 App.PersistRandomPassword=False
 App.RemoteAdminPassword=

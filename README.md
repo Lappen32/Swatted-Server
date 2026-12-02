@@ -21,7 +21,8 @@ guide quotes them as they appear, with their meaning next to them.
 **Status:** server start, console, log and a game against bots are tested locally
 (`tests/dedicated_server_test` in the game's repository, also with the exported Windows build; the template last
 checked against game 0.13.0, the branch `worktree-feat-amp-port-codes`: two servers on ports next to each other, a
-game joining the second by its 7-character code). On AMP 2.8 (Linux, Docker) start, console and stop work; sleep mode (on again in
+game joining the second by its 7-character code; template version 9 against the game's branch `worktree-fix-mp-server`:
+the terrorist slots, AMP's user count). On AMP 2.8 (Linux, Docker) start, console and stop work; sleep mode (on again in
 template version 4) is not tried there yet. jemalloc (template version 5) is measured with the exported Linux build,
 not yet in AMP's container.
 
@@ -66,7 +67,8 @@ Under **Configuration → Swatted**:
 |---|---|
 | Servername | the server's name, shown at the top of the lobby |
 | Passwort | the password to join; empty = none |
-| Plätze | player slots (2–4) |
+| Plätze | SWAT player slots (2–4); the terrorist players have slots of their own (next row) |
+| Terroristen-Plätze | terrorist player slots (0–8, 0 = none): players on the game's terrorist side, on top of the SWAT players, each one replacing 3 bots. Needs a game version with the option (after 0.13.0); an older server logs `Warnung: Unbekannte Option „max-terrorists“.` and takes 8 |
 | Öffentliche Adresse | optional, the public IPv4: the log then also shows a lobby code (step 8) |
 | Einstellungen sperren | on = only the server sets map and mission; off = the lobby leader picks them in the game |
 | Zurück zur Lobby nach | seconds after a mission until everyone is back in the lobby, unless the leader chooses first (0 = never) |
@@ -117,7 +119,8 @@ stops the server and listens on its UDP port itself. While the server sleeps it 
   after 8 seconds: join again once the console shows `Server bereit`.
 * **Back to sleep:** woken, but nobody joined within 2 minutes (the doze delay), the server sleeps again. Should a stray
   packet on the port (a port scan) wake it, the doze delay puts it back to sleep.
-* **Counting players:** AMP counts them by the log lines `Beigetreten: <name> (n/max), ID <id>` (joined) and
+* **Counting players:** AMP shows up to 12 users (template version 9: 4 SWAT and 8 terrorist slots; up to version 8 it
+  said 4). It counts them by the log lines `Beigetreten: <name> (n/max), ID <id>` (joined) and
   `Verlassen: <name> (n/max), ID <id>` (left). The ID keeps two players of the same name apart. A server build from
   before the ID logs the lines without it; the template still reads them, by name.
 * **Why a player left:** from game version 0.12.0 on, the line after each `Verlassen` line says why:
@@ -177,8 +180,15 @@ In the game: **Multiplayer → Beitreten** (join), enter the server's lobby code
   to 47505 7 characters (from game version 0.13.0 on; older games know only the 6-character ones). Upper and lower case
   count. Any other port has no code: join with `address:port`.
 
-* **Lobby leader:** whoever has been in the lobby the longest is the lobby leader (marked "Leiter" in the list). The
-  leader picks map and mission, can remove players, and after a mission chooses between restart, next map and lobby.
+* **Terrorist players:** from game version 0.13.0 on, players on the game's terrorist side join with the same code or
+  address, up to **Terroristen-Plätze** of them (the log counts both sides: `(n/max)`, max = Plätze + Terroristen-Plätze).
+  A lobby with no SWAT player in it does not start. A full side refuses with "Kein Platz mehr für Terroristen (n
+  Spieler)." (no slot left for terrorists), a server with 0 slots with "Dieser Server nimmt keine Terroristen-Spieler
+  auf." (this server takes no terrorist players).
+* **Lobby leader:** the SWAT player who has been in the lobby the longest is the lobby leader (marked "Leiter" in the
+  list); a terrorist leads only while no SWAT player is in (in game versions up to 0.13.0: whoever has been in the
+  longest). The leader picks map and mission, can remove players, and after a mission chooses between restart, next map
+  and lobby.
 * **Start:** once more than half of the players are ready, the mission starts after the countdown.
 * **Version:** the server and the players need **the same game version**; otherwise the server refuses with "Andere
   Spielversion" (different game version).
@@ -193,7 +203,7 @@ The commands work in English and in German; the answers are German.
 | `status` | state, frame rate, RAM, settings, players |
 | `players` | players with slot, leader, ready |
 | `maps` | playable maps (the IDs for `set map`) |
-| `set <option> <value>` | e.g. `set enemies many`, `set map random`, `set mode hostages`, `set ff off`, `set max-players 3` |
+| `set <option> <value>` | e.g. `set enemies many`, `set map random`, `set mode hostages`, `set ff off`, `set max-players 3`, `set terrorists 2` |
 | `start` | start the mission now |
 | `restart` / `next` | restart the mission / next map |
 | `lobby` | end the running mission, everyone back to the lobby |
@@ -204,7 +214,9 @@ The commands work in English and in German; the answers are German.
 
 Options for `set`: `map`, `mode` (hunt / bomb / hostages), `enemies` (none / few / normal / many), `skill` (easy /
 normal / hard), `time` (day / night / random), `season` (map / spring / summer / autumn / winter), `ff` (on / off),
-`max-players` (2–4), and for random maps `size`, `indoor`, `traps` (a step from 0, as on the game's sliders).
+`max-players` (2–4), `terrorists` (0–8, the terrorist slots: they count for whoever joins next, those in the lobby
+stay; game version after 0.13.0), and for random maps `size`, `indoor`, `traps` (a step from 0, as on the game's
+sliders).
 
 ## 10. New game version
 
