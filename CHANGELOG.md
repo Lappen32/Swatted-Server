@@ -3,6 +3,26 @@
 The AMP template's versions. Each one raises `Meta.ConfigVersion` in `swatted.kvp`; after the merge, AMP takes it with
 **Fetch** and the instance's **Update** (README, step 11).
 
+## [9] – 2026-12-02
+
+Terrorist players (game 0.13.0: up to 8 players on the terrorist side join a lobby on top of the SWAT players). The
+template still counted 4 users and could not limit them.
+
+### Added
+
+- **Terroristen-Plätze** (`--max-terrorists`, 0–8, 8 by default; 0 = no terrorist players): how many players on the
+  terrorist side the server takes. Needs a game version with the option (after 0.13.0, the game's branch
+  `worktree-fix-mp-server`); an older server logs `Warnung: Unbekannte Option „max-terrorists“.` once per start and
+  takes 8 as before.
+
+### Changed
+
+- `App.MaxUsers` 12 instead of 4 (4 SWAT and 8 terrorist slots): the log's join and leave lines count both sides
+  (`(n/12)`), AMP's user count now matches them.
+- **Plätze** names the SWAT players; the description of the template names both sides.
+- README: the settings (step 4), counting players (step 6), terrorist players and the lobby leader - a SWAT player
+  first, from the same game version on - (step 8), `set terrorists` (step 9).
+
 ## [8] – 2026-12-01
 
 Several Swatted instances in AMP: each one has another port (AMP gives a further instance the next free one), and their
