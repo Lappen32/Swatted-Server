@@ -24,7 +24,9 @@ checked against game 0.13.0, the branch `worktree-feat-amp-port-codes`: two serv
 game joining the second by its 7-character code; template version 9 against the game's branch `worktree-fix-mp-server`:
 the terrorist slots, AMP's user count). On AMP 2.8 (Linux, Docker) start, console and stop work; sleep mode (on again in
 template version 4) is not tried there yet. jemalloc (template version 5) is measured with the exported Linux build,
-not yet in AMP's container.
+not yet in AMP's container. Game version 0.14.0 (not released yet; its state of 2026-12-22, commit `0846ec2`) is checked
+with this template unchanged: the test above, the exported Linux build with the template's start line and two servers
+on the ports 47250 and 47251; not in AMP and not on Windows.
 
 ## 1. Get the server archive
 
@@ -32,6 +34,12 @@ Every release of the game contains two archives with the program at the top leve
 
 * `Swatted-<version>-server-linux.zip` – `Swatted.x86_64` (for AMP on Linux, also inside its Docker container)
 * `Swatted-<version>-server-windows.zip` – `Swatted.exe` and `Swatted.console.exe` (for AMP on Windows)
+
+From game version 0.14.0 on, each archive also holds the game's native library (`libswatted_native…`, `.so` or
+`.dll`). It has to stay beside the program; **Update** and unpacking the whole archive do that.
+
+**Linux from game version 0.14.0 on:** the server needs glibc 2.34 or newer (Debian 12, Ubuntu 22.04). That matters
+above all for AMP without Docker, where it is the host's glibc.
 
 The game's repository is private, so AMP cannot download these archives from GitHub. Two ways:
 
@@ -101,6 +109,11 @@ ports next to each other do not get in each other's way, and every port from 472
 An older server build may not start on the port right after another instance's (its LAN search held that port):
 update the server archive, or give the instances every second port (47250, 47252, ...).
 
+The game has no list of servers: players join each instance by its own lobby code or `address:port` (step 8). A join
+by code first asks the local network for the server, on the game port + 256 (47506 for 47250). The template opens only
+the game port, so from AMP's Docker container that question may not reach the server (not tried): a player in the
+server's own network then joins with its local `address:port`.
+
 **A server at home:** forward the UDP port in the router yourself. The template does not ask the router by UPnP (it
 did up to template version 5): from AMP's Docker container the request does not reach the router, and where it did,
 the server took the port back when it stopped - so while it sleeps (step 6) nobody from the internet could wake it.
@@ -129,7 +142,8 @@ stops the server and listens on its UDP port itself. While the server sleeps it 
   leave line keeps its form: no regex of the template reads it, and the template needs no new version for it. In a
   running mission the players see the same in the top right corner of their screens.
 * **Settings:** switching sleep off, the delays and "sleep on start" are AMP's own settings of the instance (its sleep
-  mode section). With sleep off the server keeps running; an empty lobby costs little CPU but its RAM (about 400 MB).
+  mode section). With sleep off the server keeps running; an empty lobby costs little CPU but its RAM (about 300 MB
+  with jemalloc and game version 0.14.0, step 7).
 
 ## 7. RAM and jemalloc
 
@@ -146,7 +160,7 @@ package `libjemalloc2` into the instance's Docker container (`Meta.ExtraContaine
 (`LD_PRELOAD`, set in `App.EnvironmentVariables` with its settings in `MALLOC_CONF`). Linux's default memory manager
 (glibc) keeps memory the game has freed: the empty server stays at the peak it reached while loading the game's
 scripts, and after a mission at that mission's peak. jemalloc gives it back within about a second. Measured with the
-exported Linux build (game 0.11.0, the practice map, enemies "Viele"):
+exported Linux build (game **0.11.0**, the practice map, enemies "Viele"; game 0.14.0 needs more, below):
 
 | | glibc | jemalloc |
 |---|---|---|
@@ -161,10 +175,22 @@ exported Linux build (game 0.11.0, the practice map, enemies "Viele"):
   object file): ignored.` once per start, and the server runs with glibc as before.
 * **Windows:** does not apply (Windows' own heap; the variables are ignored).
 
+**Game version 0.14.0** needs much more. Measured with its exported Linux build (state of 2026-12-22) with jemalloc,
+one player, enemies "Viele", not in AMP's container:
+
+| resident memory of the server | 0.14.0 |
+|---|---|
+| empty server | 299 MB |
+| practice map, mission | up to 517 MB |
+| largest random map (size "Riesig"), mission, three runs | up to 631–660 MB |
+
+A container's limit also counts cached files, such as the program itself: on the largest map it counted up to
+689–713 MB.
+
 **Hard limit:** run the instance in a Docker container and set AMP's container memory limit (edit the instance in
-AMP's instance list): at that limit the system ends the server. Leave room for the peaks - loading the game's scripts
-takes up to ~390 MB for a moment, building a level up to ~430 MB; **512 MB** is enough with jemalloc for the maps
-measured. The sleep mode frees all of it while nobody plays.
+AMP's instance list): at that limit the system ends the server. From game version 0.14.0 on set **1024 MB**. **512 MB
+is not enough** any more: on the largest random map with that limit, one mission ended with the system killing the
+server, in a second one the server stopped answering. The sleep mode frees all of it while nobody plays.
 
 **Frame rate:** the server's 60 frames a second are fixed. A lower rate would save CPU, not memory - what the server
 holds depends on the level and its objects, not on how often it updates them - and the players' games run their bots'
@@ -250,6 +276,8 @@ port again, upload the server archive or click **Update** in the instance (step 
 * **AMP stays at "Starting":** look at the console. "kein freier UDP-Port" (no free UDP port) means the port is taken.
   If the program is missing, Update ran without an archive (check the download address, or upload it by hand).
 * **Linux: "Permission denied":** click **Update** once; it sets the execute permission.
+* **Linux: the server does not start, the error names `GLIBC_2.34`:** the system is too old for game version 0.14.0 or
+  newer (step 1): use Debian 12, Ubuntu 22.04 or newer, or run the instance in AMP's Docker container.
 * **The log says `Speicherverwaltung: glibc`:** jemalloc did not load (step 7). In Docker: update the instance to
   template version 5 (step 11) and restart it, so AMP installs `libjemalloc2`; without Docker install it on the host.
 * **AMP stays at "Stopping":** the console shows `Server wird beendet.` but AMP does not finish. On AMP 2.8 this
