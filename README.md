@@ -142,7 +142,8 @@ stops the server and listens on its UDP port itself. While the server sleeps it 
   leave line keeps its form: no regex of the template reads it, and the template needs no new version for it. In a
   running mission the players see the same in the top right corner of their screens.
 * **Settings:** switching sleep off, the delays and "sleep on start" are AMP's own settings of the instance (its sleep
-  mode section). With sleep off the server keeps running; an empty lobby costs little CPU but its RAM (about 400 MB).
+  mode section). With sleep off the server keeps running; an empty lobby costs little CPU but its RAM (about 300 MB
+  with jemalloc and game version 0.14.0, step 7).
 
 ## 7. RAM and jemalloc
 
@@ -159,7 +160,7 @@ package `libjemalloc2` into the instance's Docker container (`Meta.ExtraContaine
 (`LD_PRELOAD`, set in `App.EnvironmentVariables` with its settings in `MALLOC_CONF`). Linux's default memory manager
 (glibc) keeps memory the game has freed: the empty server stays at the peak it reached while loading the game's
 scripts, and after a mission at that mission's peak. jemalloc gives it back within about a second. Measured with the
-exported Linux build (game 0.11.0, the practice map, enemies "Viele"):
+exported Linux build (game **0.11.0**, the practice map, enemies "Viele"; game 0.14.0 needs more, below):
 
 | | glibc | jemalloc |
 |---|---|---|
@@ -174,10 +175,22 @@ exported Linux build (game 0.11.0, the practice map, enemies "Viele"):
   object file): ignored.` once per start, and the server runs with glibc as before.
 * **Windows:** does not apply (Windows' own heap; the variables are ignored).
 
+**Game version 0.14.0** needs much more. Measured with its exported Linux build (state of 2026-12-22) with jemalloc,
+one player, enemies "Viele", not in AMP's container:
+
+| resident memory of the server | 0.14.0 |
+|---|---|
+| empty server | 299 MB |
+| practice map, mission | up to 517 MB |
+| largest random map (size "Riesig"), mission, three runs | up to 631–660 MB |
+
+A container's limit also counts cached files, such as the program itself: on the largest map it counted up to
+689–713 MB.
+
 **Hard limit:** run the instance in a Docker container and set AMP's container memory limit (edit the instance in
-AMP's instance list): at that limit the system ends the server. Leave room for the peaks - loading the game's scripts
-takes up to ~390 MB for a moment, building a level up to ~430 MB; **512 MB** is enough with jemalloc for the maps
-measured. The sleep mode frees all of it while nobody plays.
+AMP's instance list): at that limit the system ends the server. From game version 0.14.0 on set **1024 MB**. **512 MB
+is not enough** any more: on the largest random map with that limit, one mission ended with the system killing the
+server, in a second one the server stopped answering. The sleep mode frees all of it while nobody plays.
 
 **Frame rate:** the server's 60 frames a second are fixed. A lower rate would save CPU, not memory - what the server
 holds depends on the level and its objects, not on how often it updates them - and the players' games run their bots'
