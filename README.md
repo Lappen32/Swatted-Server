@@ -24,7 +24,9 @@ checked against game 0.13.0, the branch `worktree-feat-amp-port-codes`: two serv
 game joining the second by its 7-character code; template version 9 against the game's branch `worktree-fix-mp-server`:
 the terrorist slots, AMP's user count). On AMP 2.8 (Linux, Docker) start, console and stop work; sleep mode (on again in
 template version 4) is not tried there yet. jemalloc (template version 5) is measured with the exported Linux build,
-not yet in AMP's container.
+not yet in AMP's container. Game version 0.14.0 (not released yet; its state of 2026-12-22, commit `0846ec2`) is checked
+with this template unchanged: the test above, the exported Linux build with the template's start line and two servers
+on the ports 47250 and 47251; not in AMP and not on Windows.
 
 ## 1. Get the server archive
 
@@ -32,6 +34,12 @@ Every release of the game contains two archives with the program at the top leve
 
 * `Swatted-<version>-server-linux.zip` – `Swatted.x86_64` (for AMP on Linux, also inside its Docker container)
 * `Swatted-<version>-server-windows.zip` – `Swatted.exe` and `Swatted.console.exe` (for AMP on Windows)
+
+From game version 0.14.0 on, each archive also holds the game's native library (`libswatted_native…`, `.so` or
+`.dll`). It has to stay beside the program; **Update** and unpacking the whole archive do that.
+
+**Linux from game version 0.14.0 on:** the server needs glibc 2.34 or newer (Debian 12, Ubuntu 22.04). That matters
+above all for AMP without Docker, where it is the host's glibc.
 
 The game's repository is private, so AMP cannot download these archives from GitHub. Two ways:
 
@@ -100,6 +108,11 @@ port (47251, 47252, ...); the line `Server bereit` in its console names it. From
 ports next to each other do not get in each other's way, and every port from 47250 to 47505 has a lobby code (step 8).
 An older server build may not start on the port right after another instance's (its LAN search held that port):
 update the server archive, or give the instances every second port (47250, 47252, ...).
+
+The game has no list of servers: players join each instance by its own lobby code or `address:port` (step 8). A join
+by code first asks the local network for the server, on the game port + 256 (47506 for 47250). The template opens only
+the game port, so from AMP's Docker container that question may not reach the server (not tried): a player in the
+server's own network then joins with its local `address:port`.
 
 **A server at home:** forward the UDP port in the router yourself. The template does not ask the router by UPnP (it
 did up to template version 5): from AMP's Docker container the request does not reach the router, and where it did,
@@ -250,6 +263,8 @@ port again, upload the server archive or click **Update** in the instance (step 
 * **AMP stays at "Starting":** look at the console. "kein freier UDP-Port" (no free UDP port) means the port is taken.
   If the program is missing, Update ran without an archive (check the download address, or upload it by hand).
 * **Linux: "Permission denied":** click **Update** once; it sets the execute permission.
+* **Linux: the server does not start, the error names `GLIBC_2.34`:** the system is too old for game version 0.14.0 or
+  newer (step 1): use Debian 12, Ubuntu 22.04 or newer, or run the instance in AMP's Docker container.
 * **The log says `Speicherverwaltung: glibc`:** jemalloc did not load (step 7). In Docker: update the instance to
   template version 5 (step 11) and restart it, so AMP installs `libjemalloc2`; without Docker install it on the host.
 * **AMP stays at "Stopping":** the console shows `Server wird beendet.` but AMP does not finish. On AMP 2.8 this
