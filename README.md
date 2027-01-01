@@ -12,7 +12,7 @@ guide quotes them as they appear, with their meaning next to them.
 | `swatted.kvp` | program, command line, stop command `quit`, detection of "Server bereit" (ready), joins and leaves, sleep mode, jemalloc |
 | `swattedconfig.json` | the settings in AMP: Server, Einsatz (mission), Download |
 | `swattedports.json` | UDP port 47250 (a further instance gets the next free one, step 5) |
-| `swattedupdates.json` | "Update": fetch the server archive from your download address and unpack it |
+| `swattedupdates.json` | "Update": fetch the chosen game version from the Swatted website (or the archive from your download address) and unpack it |
 | `swattedmetaconfig.json` | empty (the server has no config file) |
 | `swatted-tile.jpg` | the background image of the Swatted tile in AMP: the Swatted banner (`Meta.DisplayImageSource`, loaded from GitHub) |
 | `manifest.json` | identifies this template repository `Lappen32/Swatted-Server` (see step 2) |
@@ -25,27 +25,27 @@ game joining the second by its 7-character code; template version 9 against the 
 the terrorist slots, AMP's user count). On AMP 2.8 (Linux, Docker) start, console and stop work; sleep mode (on again in
 template version 4) is not tried there yet. jemalloc (template version 5) is measured with the exported Linux build,
 not yet in AMP's container. Game version 0.14.0 (not released yet; its state of 2026-12-22, commit `0846ec2`) is checked
-with this template unchanged: the test above, the exported Linux build with the template's start line and two servers
-on the ports 47250 and 47251; not in AMP and not on Windows.
+with template version 9: the test above, the exported Linux build with the template's start line and two servers
+on the ports 47250 and 47251; not in AMP and not on Windows. Template version 10 (choosing the game version): its download
+stages are run against a local copy of the website with the real server archives of 0.13.0, 0.14.0, 0.14.1 and a
+build of 0.15.0, each started with the template's start line; not in AMP yet.
 
-## 1. Get the server archive
+## 1. Get a server key
 
-Every release of the game contains two archives with the program at the top level:
+AMP downloads the server from the Swatted website, in the game version you choose. The website gives the server to
+everyone with an account there, so AMP needs a key of yours:
 
-* `Swatted-<version>-server-linux.zip` – `Swatted.x86_64` (for AMP on Linux, also inside its Docker container)
-* `Swatted-<version>-server-windows.zip` – `Swatted.exe` and `Swatted.console.exe` (for AMP on Windows)
+1. Sign up (free) or sign in at [swatted.lp32.de](https://swatted.lp32.de/konto.php).
+2. In your account, under **Eigener Server** (dedicated server), click **Schlüssel erzeugen** (create key) and copy the
+   key. It is shown only this once; a new one replaces it.
 
-From game version 0.14.0 on, each archive also holds the game's native library (`libswatted_native…`, `.so` or
-`.dll`). It has to stay beside the program; **Update** and unpacking the whole archive do that.
+The key belongs to your account: do not pass it on or show it in a screenshot. Everyone who runs a server gets their own.
+One key works for all your instances.
+
+The server is a program of its own: it never starts as the game and holds none of the game's sounds.
 
 **Linux from game version 0.14.0 on:** the server needs glibc 2.34 or newer (Debian 12, Ubuntu 22.04). That matters
 above all for AMP without Docker, where it is the host's glibc.
-
-The game's repository is private, so AMP cannot download these archives from GitHub. Two ways:
-
-* **Download address:** put the archive where it can be downloaded without a login, e.g. a Nextcloud share ("Share
-  link", then append `/download` to the link). Enter that address in AMP.
-* **Manual:** upload the archive with AMP's file manager (step 4).
 
 ## 2. Add the template to AMP
 
@@ -60,6 +60,7 @@ game. AMP has no field for credentials there, so this repository must stay **pub
 The game's `tests/dedicated_server_test` checks a checkout of it against the server:
 `godot --headless --path . res://tests/dedicated_server_test.tscn -- --amp=<path to this checkout>`. A change raises
 `Meta.ConfigVersion` in `swatted.kvp` and gets a section in `CHANGELOG.md`; after the merge, update AMP (step 11).
+For a new game version, add a line to `GameVersion`'s `EnumValues` in `swattedconfig.json` (below `latest`).
 
 ## 3. Create the instance
 
@@ -89,11 +90,28 @@ Friendly Fire.
 
 **Download**
 
-* **Von der Download-Adresse** (from the download address): enter the address from step 1 (Linux or Windows), then
-  click **Update**.
+| Setting | Meaning |
+|---|---|
+| Download | where **Update** gets the server from: **Swatted-Website** (the default), see below for the others |
+| Spielversion | the game version: **Neueste** (the newest) or one from the list (0.14.1, 0.14.0, 0.13.0) |
+| Andere Spielversion | a version that is not in the list yet, e.g. `0.15.0`; for it set **Download** to **Swatted-Website – andere Version** (another version) |
+| Server-Schlüssel | your key from step 1 |
+
+Choose the version, enter the key, save, then click **Update**: AMP downloads that version and unpacks it. The players
+need the same version. It works for older versions too, and for going back to one.
+
+Without the website:
+
+* **Von der Download-Adresse** (from the download address): put a server archive where AMP can download it without a
+  login, at an address only you know, e.g. a Nextcloud share ("Share link", then append `/download` to the link), enter
+  that address (Linux or Windows), then click **Update**.
 * **Manuell hochladen** (upload by hand): in the **File Manager**, open the folder `swatted`, upload the server
   archive, unpack it (right-click → Extract) and delete the archive. Then click **Update** once: on Linux this makes
   the program executable.
+
+Signed in, the website offers the newest version's archives for this (`Swatted-<version>-dedicated-server-linux.zip` and
+`-windows.zip`, the files at the top level). From game version 0.14.0 on, each also holds the game's native library
+(`libswatted_native…`, `.so` or `.dll`): it has to stay beside the program.
 
 ## 5. Start
 
@@ -246,11 +264,15 @@ sliders).
 
 ## 10. New game version
 
-1. Put the new server archive at the same download address, or upload it.
-2. Click **Update**.
-3. Restart the server.
+1. Under **Download**, choose the version. With **Neueste** there is nothing to change.
+2. Stop the server and click **Update**.
+3. Start the server.
 
 The players need the same game version as the server.
+
+AMP reads the list of versions from this template, so a new one appears in it only with a new template version (step 11).
+You need not wait for that: **Neueste** always takes the newest, and **Swatted-Website – andere Version** any version you
+type.
 
 ## 11. New template version
 
@@ -267,14 +289,21 @@ keeps its old version (the new settings do not show), and it can hang in "Stoppi
 the upgrade. This looks like a bug of AMP 2.8 with template repositories of one's own (an empty user and repository in
 the path; another one has been reported in CubeCoders' forum). The way round it is a new instance, which gets the
 current template: stop the old instance from ADS, create a new Swatted instance (step 3), enter the settings and the
-port again, upload the server archive or click **Update** in the instance (step 4), start it, then delete the old one.
+port again, click **Update** in the instance (step 4), start it, then delete the old one.
+
+**From template version 9 or older:** the instance keeps its old **Download** choice. Set it to **Swatted-Website**, enter the
+server key and choose the version.
 
 ## Troubleshooting
 
 * **"Keine Verbindung zum Host"** (no connection to the host) when joining: the UDP port is not open (firewall,
   router), or the address or port is wrong. AMP shows the port under Network, the console in the line `Server bereit`.
 * **AMP stays at "Starting":** look at the console. "kein freier UDP-Port" (no free UDP port) means the port is taken.
-  If the program is missing, Update ran without an archive (check the download address, or upload it by hand).
+  If the program is missing, Update got no archive (next point).
+* **Update fails at "… von der Swatted-Website herunterladen":** the error code says why. `403`: the server key is missing,
+  wrong, replaced by a newer one or its account is locked (step 1). `404`: that version does not exist or has no server
+  archive (the oldest in the list is 0.13.0). `400`: **Andere Spielversion** is empty or no version such as `0.15.0`.
+  `429`: too many tries with a wrong key, wait an hour. `502` / `503`: the website or GitHub does not answer, try later.
 * **Linux: "Permission denied":** click **Update** once; it sets the execute permission.
 * **Linux: the server does not start, the error names `GLIBC_2.34`:** the system is too old for game version 0.14.0 or
   newer (step 1): use Debian 12, Ubuntu 22.04 or newer, or run the instance in AMP's Docker container.
