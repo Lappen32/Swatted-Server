@@ -21,8 +21,8 @@ Meta.Prerequisites=[]
 Meta.ExtraContainerPackages=["libjemalloc2"]
 Meta.ConfigReleaseState=NotSpecified
 Meta.NoCommercialUsage=False
-Meta.ConfigVersion=9
-Meta.ReleaseNotes=Terroristen-Spieler: neue Einstellung „Terroristen-Plätze“ (0 bis 8, 0 = keine), AMP zählt bis zu 12 Spieler; braucht eine Spielversion mit --max-terrorists (nach 0.13.0), ältere warnen nur
+Meta.ConfigVersion=10
+Meta.ReleaseNotes=Spielversion auswählen statt hochladen: „Update“ holt den Server von der Swatted-Website. Dafür unter „Download“ die Swatted-Website wählen und den Server-Schlüssel aus deinem Konto eintragen (https://swatted.lp32.de/konto.php)
 Meta.BreakingReleaseNotes=
 Meta.AppConfigId=334b995a-cb56-49c4-801f-9a1659990928
 Meta.ImportableExtensions=[]

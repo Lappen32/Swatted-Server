@@ -3,6 +3,27 @@
 The AMP template's versions. Each one raises `Meta.ConfigVersion` in `swatted.kvp`; after the merge, AMP takes it with
 **Fetch** and the instance's **Update** (README, step 11).
 
+## [10] – 2027-01-01
+
+Choose the game version in AMP instead of uploading the server archive. Needs a free account on the Swatted website: its
+server key lets AMP download the server (README, step 1).
+
+### Added
+
+- **Swatted-Website** under **Download** (the default for a new instance): **Update** downloads the chosen version from the
+  website.
+- **Spielversion:** **Neueste** (the newest), 0.14.1, 0.14.0 or 0.13.0.
+- **Swatted-Website – andere Version** with **Andere Spielversion:** any version by its number. AMP takes the list only from
+  the template; a version newer than the template works this way, or with **Neueste**.
+- **Server-Schlüssel:** the key from your account on the website.
+
+### Changed
+
+- The server archives are called `Swatted-<version>-dedicated-server-linux.zip` / `-windows.zip` and hold only the server:
+  they never start as the game and hold none of its sounds. Download address and upload by hand stay.
+- README: the server key (step 1), the download settings (step 4), a new game version (step 10), updating an instance from
+  version 9 (step 11), the download's error codes (troubleshooting).
+
 ## [9] – 2026-12-02
 
 Terrorist players (game 0.13.0: up to 8 players on the terrorist side join a lobby on top of the SWAT players). The
