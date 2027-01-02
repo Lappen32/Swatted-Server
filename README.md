@@ -64,7 +64,12 @@ For a new game version, add a line to `GameVersion`'s `EnumValues` in `swattedco
 
 ## 3. Create the instance
 
-**Create Instance** → choose **Swatted** as the application → create and open it.
+**Create Instance** → choose **Swatted** as the application → set **After Creation** to **Do Nothing** → create and open
+it. Then enter the server key (step 4, **Download**) before the first **Update**.
+
+With a choice that updates at once, such as **Update and Start Always**, AMP starts the download before you can enter the
+key: it fails with `403 (Forbidden)` and the instance shows "Unable to run". You need no new instance then: enter the key
+and click **Update** again.
 
 ## 4. Settings
 
