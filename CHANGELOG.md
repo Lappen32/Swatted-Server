@@ -3,6 +3,19 @@
 The AMP template's versions. Each one raises `Meta.ConfigVersion` in `swatted.kvp`; after the merge, AMP takes it with
 **Fetch** and the instance's **Update** (README, step 11).
 
+## [12] – 2027-01-02
+
+### Added
+
+- **Serverversion** on AMP's status page (`Console.ServerInfoRegex`): the game version of the running server, read from its
+  first log line. All versions in the list write that line, so no new game version is needed. The description of
+  **Spielversion** says where to find it and where the newest version is listed.
+
+### Changed
+
+- **Plätze** is called **Maximale SWAT-Spieler**, **Terroristen-Plätze** is **Maximale Terroristen-Plätze** and
+  **Einstellungen sperren** is **Ingame-Einstellungen überschreiben**. Only the names: an instance keeps its values.
+
 ## [11] – 2027-01-02
 
 ### Added

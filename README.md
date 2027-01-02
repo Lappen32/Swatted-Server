@@ -9,7 +9,7 @@ guide quotes them as they appear, with their meaning next to them.
 
 | File | Contents |
 |---|---|
-| `swatted.kvp` | program, command line, stop command `quit`, detection of "Server bereit" (ready), joins and leaves, sleep mode, jemalloc |
+| `swatted.kvp` | program, command line, stop command `quit`, detection of "Server bereit" (ready), joins and leaves, the server's version, sleep mode, jemalloc |
 | `swattedconfig.json` | the settings in AMP: Server, Spiel overwrites (the lobby's starting values), Download |
 | `swattedports.json` | UDP port 47250 (a further instance gets the next free one, step 5) |
 | `swattedupdates.json` | "Update": fetch the chosen game version from the Swatted website and unpack it |
@@ -29,7 +29,9 @@ with template version 9: the test above, the exported Linux build with the templ
 on the ports 47250 and 47251; not in AMP and not on Windows. Template version 10 (choosing the game version): its download
 stages are run against a local copy of the website with the real server archives of 0.13.0, 0.14.0, 0.14.1 and a
 build of 0.15.0, each started with the template's start line; not in AMP yet. Template version 11 (shared view, random
-season): the start line against game 0.14.0, where only `season=zufall` is unknown (step 4).
+season): the start line against game 0.14.0, where only `season=zufall` is unknown (step 4). Template version 12 (the
+server's version on the status page): the regex against the start line of 0.13.0, 0.14.0 and 0.14.1 and the log of
+a real start of 0.14.1; not in AMP yet.
 
 ## 1. Get a server key
 
@@ -82,10 +84,10 @@ Under **Configuration → Swatted**:
 |---|---|
 | Servername | the server's name, shown at the top of the lobby |
 | Passwort | the password to join; empty = none |
-| Plätze | SWAT player slots (2–4); the terrorist players have slots of their own (next row) |
-| Terroristen-Plätze | terrorist player slots (0–8, 0 = none): players on the game's terrorist side, on top of the SWAT players, each one replacing 3 bots. Needs a game version with the option (after 0.13.0); an older server logs `Warnung: Unbekannte Option „max-terrorists“.` and takes 8 |
+| Maximale SWAT-Spieler | SWAT player slots (2–4); the terrorist players have slots of their own (next row) |
+| Maximale Terroristen-Plätze | terrorist player slots (0–8, 0 = none): players on the game's terrorist side, on top of the SWAT players, each one replacing 3 bots. Needs a game version with the option (after 0.13.0); an older server logs `Warnung: Unbekannte Option „max-terrorists“.` and takes 8 |
 | Öffentliche Adresse | optional, the public IPv4: the log then also shows a lobby code (step 8) |
-| Einstellungen sperren | on = only the server sets map and mission; off = the lobby leader picks them in the game |
+| Ingame-Einstellungen überschreiben | override the in-game settings: on = only the server sets map and mission; off = the lobby leader picks them in the game |
 | Zurück zur Lobby nach | seconds after a mission until everyone is back in the lobby, unless the leader chooses first (0 = never) |
 
 How much memory the server may use is set by AMP's container memory limit, not here (step 7).
@@ -234,7 +236,8 @@ In the game: **Multiplayer → Beitreten** (join), enter the server's lobby code
   count. Any other port has no code: join with `address:port`.
 
 * **Terrorist players:** from game version 0.13.0 on, players on the game's terrorist side join with the same code or
-  address, up to **Terroristen-Plätze** of them (the log counts both sides: `(n/max)`, max = Plätze + Terroristen-Plätze).
+  address, up to **Maximale Terroristen-Plätze** of them (the log counts both sides: `(n/max)`, max = Maximale
+  SWAT-Spieler + Maximale Terroristen-Plätze).
   A lobby with no SWAT player in it does not start. A full side refuses with "Kein Platz mehr für Terroristen (n
   Spieler)." (no slot left for terrorists), a server with 0 slots with "Dieser Server nimmt keine Terroristen-Spieler
   auf." (this server takes no terrorist players).
@@ -272,6 +275,13 @@ stay; game version after 0.13.0), and for random maps `size`, `indoor`, `traps` 
 sliders).
 
 ## 10. New game version
+
+**Which version runs:** once the server has started, AMP's status page shows it as **Serverversion** (AMP 2.6.0.8 or newer;
+the template reads it from the log line `Swatted <version> – dedizierter Server startet.`). The console's `status` names it
+too. The newest version is on [swatted.lp32.de](https://swatted.lp32.de); AMP does not compare the two. The settings cannot
+show it: AMP's settings hold only what you enter.
+
+To update:
 
 1. Under **Download**, choose the version. With **Neueste** there is nothing to change.
 2. Stop the server and click **Update**.
