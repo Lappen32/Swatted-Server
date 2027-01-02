@@ -15,7 +15,7 @@ guide quotes them as they appear, with their meaning next to them.
 | `swattedupdates.json` | "Update": fetch the chosen game version from the Swatted website and unpack it |
 | `swattedmetaconfig.json` | empty (the server has no config file) |
 | `swatted-tile.jpg` | the background image of the Swatted tile in AMP: the Swatted banner (`Meta.DisplayImageSource`, loaded from GitHub) |
-| `manifest.json` | identifies this template repository `Lappen32/Swatted-Server` (see step 2) |
+| `manifest.json` | identifies this template repository `Lappen32/SwattedServer` (see step 2) |
 | `CHANGELOG.md` | the template's versions (`Meta.ConfigVersion`) |
 
 **Status:** server start, console, log and a game against bots are tested locally
@@ -28,10 +28,11 @@ not yet in AMP's container. Game version 0.14.0 (not released yet; its state of 
 with template version 9: the test above, the exported Linux build with the template's start line and two servers
 on the ports 47250 and 47251; not in AMP and not on Windows. Template version 10 (choosing the game version): its download
 stages are run against a local copy of the website with the real server archives of 0.13.0, 0.14.0, 0.14.1 and a
-build of 0.15.0, each started with the template's start line; not in AMP yet. Template version 11 (shared view, random
-season): the start line against game 0.14.0, where only `season=zufall` is unknown (step 4). Template version 12 (the
-server's version on the status page): the regex against the start line of 0.13.0, 0.14.0 and 0.14.1 and the log of
-a real start of 0.14.1; not in AMP yet.
+build of 0.15.0, each started with the template's start line; on AMP 2.8 the download and start of 0.14.1 work. Template
+version 11 (shared view, random season): the start line against game 0.14.0, where only `season=zufall` is unknown
+(step 4). Template version 12 (the server's version on the status page): the regex against the start line of 0.13.0,
+0.14.0 and 0.14.1, and on AMP 2.8 with 0.14.1. Template version 13 (the repository's new name): on AMP 2.8.0.12 a copy of
+the template in a repository without a hyphen took a new version with the tile's **Update** (step 11).
 
 ## 1. Get a server key
 
@@ -56,8 +57,11 @@ AMP loads templates from GitHub repositories, such as this one. It holds only th
 game. AMP has no field for credentials there, so this repository must stay **public**.
 
 1. In AMP (the ADS instance): **Configuration → Instance Deployment → Configuration Repositories**, add
-   `Lappen32/Swatted-Server:main`.
+   `Lappen32/SwattedServer:main`.
 2. Click **Fetch**, then reload the page in your browser.
+
+**The repository's name must not contain a hyphen.** AMP 2.8 cannot update an instance from a template repository with a
+hyphen in its name (step 11). That is why this one is no longer called `Swatted-Server`; GitHub forwards the old address.
 
 **Changing the template:** this repository is the template's only copy (the game's repository no longer holds one).
 The game's `tests/dedicated_server_test` checks a checkout of it against the server:
@@ -301,13 +305,23 @@ When this repository changed (see `CHANGELOG.md`):
    the instance → **Refresh Configuration**). Only this takes the new template; "Update" inside the instance does not.
 3. Open the instance, check the new settings, and restart the server.
 
-**AMP 2.8: "Config manifest file does not exist: Plugins/ADSModule/DeploymentTemplates/--main/swattedconfig.json".**
-If the tile's **Update** ends with this error (ADS's notifications), AMP could not apply the new template: the instance
-keeps its old version (the new settings do not show), and it can hang in "Stopping", because AMP stops the server for
-the upgrade. This looks like a bug of AMP 2.8 with template repositories of one's own (an empty user and repository in
-the path; another one has been reported in CubeCoders' forum). The way round it is a new instance, which gets the
-current template: stop the old instance from ADS, create a new Swatted instance (step 3), enter the settings and the
-port again, click **Update** in the instance (step 4), start it, then delete the old one.
+**Check:** the instance's log (its `AMP_Logs`) names the version after the start: `Generic Module template config version: 13`.
+
+**An instance from before template version 13** comes from this repository's old name, `Swatted-Server`, and does not take
+new versions: AMP 2.8 (seen up to 2.8.0.12) cannot read a repository name with a hyphen and looks for the template in the
+folder `--main`. The first **Update** on the tile then fails: ADS's log says `Template refresh after upgrade failed …
+Origin Name: --main/swatted.kvp`, or the notification `Config manifest file does not exist: …/--main/swattedconfig.json`.
+Every further one restarts the instance without the new template, often without an error. Such an instance cannot be
+switched over: changing `Meta.OriginalSource` in its `GenericModule.kvp` does not help (tried on AMP 2.8.0.12), ADS seems to
+keep a record of its own.
+
+The way round it is a new instance:
+
+1. Replace the entry `Lappen32/Swatted-Server:main` in the **Configuration Repositories** by `Lappen32/SwattedServer:main` and
+   click **Fetch**.
+2. Stop the old instance from ADS, create a new Swatted instance (step 3), enter the settings and the port again, click
+   **Update** in the instance (step 4) and start it.
+3. When the new one works, delete the old one.
 
 **From template version 10 or older:** the instance keeps its old **Download** choice. If that was a download address or
 **Swatted-Website – andere Version** (both gone since version 11), or the instance comes from version 9 or older, set it to
