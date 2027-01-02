@@ -311,16 +311,17 @@ When this repository changed (see `CHANGELOG.md`):
 new versions: AMP 2.8 (seen up to 2.8.0.12) cannot read a repository name with a hyphen and looks for the template in the
 folder `--main`. The first **Update** on the tile then fails: ADS's log says `Template refresh after upgrade failed …
 Origin Name: --main/swatted.kvp`, or the notification `Config manifest file does not exist: …/--main/swattedconfig.json`.
-Every further one restarts the instance without an error and without the new template. First replace the entry
-`Lappen32/Swatted-Server:main` in the **Configuration Repositories** by `Lappen32/SwattedServer:main` and click **Fetch**.
-Then either
+Every further one restarts the instance without the new template, often without an error. Such an instance cannot be
+switched over: changing `Meta.OriginalSource` in its `GenericModule.kvp` does not help (tried on AMP 2.8.0.12), ADS seems to
+keep a record of its own.
 
-* **create a new instance**, which gets the current template: stop the old instance from ADS, create a new Swatted instance
-  (step 3), enter the settings and the port again, click **Update** in the instance (step 4), start it, then delete the old
-  one; or
-* **point the instance to the new name** (not tried yet): stop it from ADS, open its `GenericModule.kvp` in ADS's **File
-  Manager**, set `Meta.OriginalSource=Lappen32-SwattedServer-main`, save and start it. Then click **Update** on the tile. The
-  file also holds the server key: do not pass it on.
+The way round it is a new instance:
+
+1. Replace the entry `Lappen32/Swatted-Server:main` in the **Configuration Repositories** by `Lappen32/SwattedServer:main` and
+   click **Fetch**.
+2. Stop the old instance from ADS, create a new Swatted instance (step 3), enter the settings and the port again, click
+   **Update** in the instance (step 4) and start it.
+3. When the new one works, delete the old one.
 
 **From template version 10 or older:** the instance keeps its old **Download** choice. If that was a download address or
 **Swatted-Website – andere Version** (both gone since version 11), or the instance comes from version 9 or older, set it to

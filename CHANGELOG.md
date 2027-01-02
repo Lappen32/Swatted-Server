@@ -10,8 +10,8 @@ The AMP template's versions. Each one raises `Meta.ConfigVersion` in `swatted.kv
 - The template's repository is called `Lappen32/SwattedServer` instead of `Lappen32/Swatted-Server`. AMP 2.8 cannot update an
   instance from a repository with a hyphen in its name: it looks for the template in the folder `--main`, and the instance
   keeps its old version. In AMP, replace the entry under **Configuration Repositories**; an instance from before this
-  version has to be switched over once (README, step 11). GitHub forwards the old address.
-- README: why the tile's **Update** failed and how to switch an instance over (step 11); what is tried in AMP by now.
+  version still takes no new ones and has to be created again once (README, step 11). GitHub forwards the old address.
+- README: why the tile's **Update** failed and what to do with an older instance (step 11); what is tried in AMP by now.
 
 ## [12] – 2027-01-02
 
