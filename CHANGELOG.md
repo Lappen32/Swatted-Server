@@ -3,6 +3,30 @@
 The AMP template's versions. Each one raises `Meta.ConfigVersion` in `swatted.kvp`; after the merge, AMP takes it with
 **Fetch** and the instance's **Update** (README, step 11).
 
+## [11] – 2027-01-02
+
+### Added
+
+- **Geteilte Sicht** (shared view, `--shared-vision`, on by default as in the game's lobby): whether every player also sees
+  what the others on their side see. From game version 0.13.0 on.
+- **Jahreszeit:** **Zufällig** (`--season=zufall`). On a random map the server draws the season already with **Karte**. On the
+  game's own maps it needs a game version after 0.14.1 that knows the word; an older server logs `Warnung: Unbekannte
+  Jahreszeit „zufall“.` once per start and takes the map's own season.
+
+### Changed
+
+- The section **Einsatz** is called **Spiel overwrites**, **Gegner** is **Terroristen Anzahl** and **Stärke** is **Terroristen
+  Stärke**. Only the names: an instance keeps its values.
+
+### Removed
+
+- **Andere Spielversion** and the choice **Swatted-Website – andere Version**: a version that is not in the list yet comes with
+  **Neueste**.
+- **Download-Adresse (Linux)** and **(Windows)** and the choice **Von der Download-Adresse**. Without the website,
+  **Manuell hochladen** stays.
+- An instance whose **Download** was on one of these two has to choose **Swatted-Website** or **Manuell hochladen** again:
+  with the old choice **Update** downloads nothing.
+
 ## [10] – 2027-01-01
 
 Choose the game version in AMP instead of uploading the server archive. Needs a free account on the Swatted website: its

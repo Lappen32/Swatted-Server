@@ -10,9 +10,9 @@ guide quotes them as they appear, with their meaning next to them.
 | File | Contents |
 |---|---|
 | `swatted.kvp` | program, command line, stop command `quit`, detection of "Server bereit" (ready), joins and leaves, sleep mode, jemalloc |
-| `swattedconfig.json` | the settings in AMP: Server, Einsatz (mission), Download |
+| `swattedconfig.json` | the settings in AMP: Server, Spiel overwrites (the lobby's starting values), Download |
 | `swattedports.json` | UDP port 47250 (a further instance gets the next free one, step 5) |
-| `swattedupdates.json` | "Update": fetch the chosen game version from the Swatted website (or the archive from your download address) and unpack it |
+| `swattedupdates.json` | "Update": fetch the chosen game version from the Swatted website and unpack it |
 | `swattedmetaconfig.json` | empty (the server has no config file) |
 | `swatted-tile.jpg` | the background image of the Swatted tile in AMP: the Swatted banner (`Meta.DisplayImageSource`, loaded from GitHub) |
 | `manifest.json` | identifies this template repository `Lappen32/Swatted-Server` (see step 2) |
@@ -28,7 +28,8 @@ not yet in AMP's container. Game version 0.14.0 (not released yet; its state of 
 with template version 9: the test above, the exported Linux build with the template's start line and two servers
 on the ports 47250 and 47251; not in AMP and not on Windows. Template version 10 (choosing the game version): its download
 stages are run against a local copy of the website with the real server archives of 0.13.0, 0.14.0, 0.14.1 and a
-build of 0.15.0, each started with the template's start line; not in AMP yet.
+build of 0.15.0, each started with the template's start line; not in AMP yet. Template version 11 (shared view, random
+season): the start line against game 0.14.0, where only `season=zufall` is unknown (step 4).
 
 ## 1. Get a server key
 
@@ -89,30 +90,33 @@ Under **Configuration → Swatted**:
 
 How much memory the server may use is set by AMP's container memory limit, not here (step 7).
 
-**Einsatz** (mission): the lobby's starting values – Karte (map: `practice` or `random`), Einsatz (mode: Jagd = hunt,
-Bombe = bomb, Geiseln = hostages), Gegner (enemies), Stärke (skill), Tageszeit (time of day), Jahreszeit (season),
-Friendly Fire.
+**Spiel overwrites**: the lobby's starting values
+
+| Setting | Meaning |
+|---|---|
+| Karte | the map: `practice` or `random` |
+| Einsatz | the mode: Jagd (hunt), Bombe (bomb), Geiseln (hostages) |
+| Terroristen Anzahl | how many terrorists (the console's `enemies`) |
+| Terroristen Stärke | how well they fight (the console's `skill`) |
+| Tageszeit | day, night or random |
+| Jahreszeit | the season: **Karte** = the map's own (a random map draws one), a fixed one, or **Zufällig** (random). On the game's own maps **Zufällig** needs a game version after 0.14.1; an older server logs `Warnung: Unbekannte Jahreszeit „zufall“.` and takes the map's own |
+| Friendly Fire | whether players can hit each other |
+| Geteilte Sicht | shared view: on = every player also sees what the others on their side see; off = only what they see themselves. From game version 0.13.0 on |
 
 **Download**
 
 | Setting | Meaning |
 |---|---|
-| Download | where **Update** gets the server from: **Swatted-Website** (the default), see below for the others |
+| Download | where **Update** gets the server from: **Swatted-Website** (the default) or **Manuell hochladen** (by hand, see below) |
 | Spielversion | the game version: **Neueste** (the newest) or one from the list (0.14.1, 0.14.0, 0.13.0) |
-| Andere Spielversion | a version that is not in the list yet, e.g. `0.15.0`; for it set **Download** to **Swatted-Website – andere Version** (another version) |
 | Server-Schlüssel | your key from step 1 |
 
 Choose the version, enter the key, save, then click **Update**: AMP downloads that version and unpacks it. The players
 need the same version. It works for older versions too, and for going back to one.
 
-Without the website:
-
-* **Von der Download-Adresse** (from the download address): put a server archive where AMP can download it without a
-  login, at an address only you know, e.g. a Nextcloud share ("Share link", then append `/download` to the link), enter
-  that address (Linux or Windows), then click **Update**.
-* **Manuell hochladen** (upload by hand): in the **File Manager**, open the folder `swatted`, upload the server
-  archive, unpack it (right-click → Extract) and delete the archive. Then click **Update** once: on Linux this makes
-  the program executable.
+Without the website, **Manuell hochladen** (upload by hand): in the **File Manager**, open the folder `swatted`, upload the
+server archive, unpack it (right-click → Extract) and delete the archive. Then click **Update** once: on Linux this makes the
+program executable.
 
 Signed in, the website offers the newest version's archives for this (`Swatted-<version>-dedicated-server-linux.zip` and
 `-windows.zip`, the files at the top level). From game version 0.14.0 on, each also holds the game's native library
@@ -276,8 +280,7 @@ sliders).
 The players need the same game version as the server.
 
 AMP reads the list of versions from this template, so a new one appears in it only with a new template version (step 11).
-You need not wait for that: **Neueste** always takes the newest, and **Swatted-Website – andere Version** any version you
-type.
+You need not wait for that: **Neueste** always takes the newest.
 
 ## 11. New template version
 
@@ -296,8 +299,9 @@ the path; another one has been reported in CubeCoders' forum). The way round it 
 current template: stop the old instance from ADS, create a new Swatted instance (step 3), enter the settings and the
 port again, click **Update** in the instance (step 4), start it, then delete the old one.
 
-**From template version 9 or older:** the instance keeps its old **Download** choice. Set it to **Swatted-Website**, enter the
-server key and choose the version.
+**From template version 10 or older:** the instance keeps its old **Download** choice. If that was a download address or
+**Swatted-Website – andere Version** (both gone since version 11), or the instance comes from version 9 or older, set it to
+**Swatted-Website**, enter the server key and choose the version.
 
 ## Troubleshooting
 
@@ -307,7 +311,7 @@ server key and choose the version.
   If the program is missing, Update got no archive (next point).
 * **Update fails at "… von der Swatted-Website herunterladen":** the error code says why. `403`: the server key is missing,
   wrong, replaced by a newer one or its account is locked (step 1). `404`: that version does not exist or has no server
-  archive (the oldest in the list is 0.13.0). `400`: **Andere Spielversion** is empty or no version such as `0.15.0`.
+  archive (the oldest in the list is 0.13.0).
   `429`: too many tries with a wrong key, wait an hour. `502` / `503`: the website or GitHub does not answer, try later.
 * **Linux: "Permission denied":** click **Update** once; it sets the execute permission.
 * **Linux: the server does not start, the error names `GLIBC_2.34`:** the system is too old for game version 0.14.0 or
