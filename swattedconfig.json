@@ -111,7 +111,7 @@
     {
         "DisplayName": "Karte",
         "Category": "Swatted:stadia_controller",
-        "Subcategory": "Einsatz:map:2",
+        "Subcategory": "Spiel overwrites:map:2",
         "Description": "Die Karte, mit der die Lobby startet: die ID einer Karte des Spiels (Konsolenbefehl „karten“ listet sie) oder random für eine zufällige Karte",
         "Keywords": "map,karte",
         "FieldName": "map",
@@ -126,7 +126,7 @@
     {
         "DisplayName": "Einsatz",
         "Category": "Swatted:stadia_controller",
-        "Subcategory": "Einsatz:map:2",
+        "Subcategory": "Spiel overwrites:map:2",
         "Description": "Der Spielmodus",
         "Keywords": "mode,modus,einsatz",
         "FieldName": "mode",
@@ -141,11 +141,11 @@
         }
     },
     {
-        "DisplayName": "Gegner",
+        "DisplayName": "Terroristen Anzahl",
         "Category": "Swatted:stadia_controller",
-        "Subcategory": "Einsatz:map:2",
+        "Subcategory": "Spiel overwrites:map:2",
         "Description": "Wie viele Terroristen",
-        "Keywords": "enemies,gegner,bots",
+        "Keywords": "enemies,gegner,terroristen,anzahl,bots",
         "FieldName": "enemies",
         "InputType": "enum",
         "ParamFieldName": "enemies",
@@ -159,11 +159,11 @@
         }
     },
     {
-        "DisplayName": "Stärke",
+        "DisplayName": "Terroristen Stärke",
         "Category": "Swatted:stadia_controller",
-        "Subcategory": "Einsatz:map:2",
+        "Subcategory": "Spiel overwrites:map:2",
         "Description": "Wie gut die Terroristen kämpfen",
-        "Keywords": "skill,staerke",
+        "Keywords": "skill,staerke,terroristen",
         "FieldName": "skill",
         "InputType": "enum",
         "ParamFieldName": "skill",
@@ -178,7 +178,7 @@
     {
         "DisplayName": "Tageszeit",
         "Category": "Swatted:stadia_controller",
-        "Subcategory": "Einsatz:map:2",
+        "Subcategory": "Spiel overwrites:map:2",
         "Description": "Tag, Nacht oder zufällig",
         "Keywords": "time,tageszeit,nacht",
         "FieldName": "time",
@@ -195,9 +195,9 @@
     {
         "DisplayName": "Jahreszeit",
         "Category": "Swatted:stadia_controller",
-        "Subcategory": "Einsatz:map:2",
-        "Description": "Die Jahreszeit der Karte (Karte = die der Karte selbst)",
-        "Keywords": "season,jahreszeit",
+        "Subcategory": "Spiel overwrites:map:2",
+        "Description": "Die Jahreszeit der Karte (Karte = die der Karte selbst, Zufällig = jede Runde eine zufällige). Eine zufällige Karte würfelt sie auch bei „Karte“. Auf den festen Karten braucht „Zufällig“ eine Spielversion nach 0.14.1; eine ältere meldet sie im Log als unbekannt und nimmt die der Karte",
+        "Keywords": "season,jahreszeit,zufall",
         "FieldName": "season",
         "InputType": "enum",
         "ParamFieldName": "season",
@@ -208,13 +208,14 @@
             "fruehling": "Frühling",
             "sommer": "Sommer",
             "herbst": "Herbst",
-            "winter": "Winter"
+            "winter": "Winter",
+            "zufall": "Zufällig"
         }
     },
     {
         "DisplayName": "Friendly Fire",
         "Category": "Swatted:stadia_controller",
-        "Subcategory": "Einsatz:map:2",
+        "Subcategory": "Spiel overwrites:map:2",
         "Description": "Ob Spieler einander treffen können",
         "Keywords": "friendly,fire",
         "FieldName": "friendlyfire",
@@ -228,11 +229,27 @@
         }
     },
     {
+        "DisplayName": "Geteilte Sicht",
+        "Category": "Swatted:stadia_controller",
+        "Subcategory": "Spiel overwrites:map:2",
+        "Description": "An: jeder Spieler sieht auch, was seine Mitspieler sehen (Terroristen auch, was die Bots ihrer Seite sehen). Aus: jeder sieht nur, was er selbst sieht",
+        "Keywords": "shared,vision,geteilte,sicht",
+        "FieldName": "sharedvision",
+        "InputType": "enum",
+        "ParamFieldName": "shared-vision",
+        "IncludeInCommandLine": true,
+        "DefaultValue": "an",
+        "EnumValues": {
+            "an": "An",
+            "aus": "Aus"
+        }
+    },
+    {
         "DisplayName": "Download",
         "Category": "Swatted:stadia_controller",
         "Subcategory": "Download:download:3",
-        "Description": "Woher „Update“ den Server holt: von der Swatted-Website (Spielversion und Server-Schlüssel unten), von den Download-Adressen unten, oder Manuell (das Server-Archiv selbst per Dateimanager in den Ordner swatted hochladen und dort entpacken)",
-        "Keywords": "download,update,url",
+        "Description": "Woher „Update“ den Server holt: von der Swatted-Website (Spielversion und Server-Schlüssel unten) oder Manuell (das Server-Archiv selbst per Dateimanager in den Ordner swatted hochladen und dort entpacken)",
+        "Keywords": "download,update",
         "FieldName": "DownloadMode",
         "InputType": "enum",
         "ParamFieldName": "DownloadMode",
@@ -240,8 +257,6 @@
         "DefaultValue": "website",
         "EnumValues": {
             "website": "Swatted-Website",
-            "websiteother": "Swatted-Website – andere Version",
-            "url": "Von der Download-Adresse",
             "manual": "Manuell hochladen"
         }
     },
@@ -249,7 +264,7 @@
         "DisplayName": "Spielversion",
         "Category": "Swatted:stadia_controller",
         "Subcategory": "Download:download:3",
-        "Description": "Die Version, die „Update“ holt, bei „Swatted-Website“. Server und Spieler brauchen dieselbe Version. Nach dem Ändern auf „Update“ klicken. Fehlt eine Version in der Liste: oben „Swatted-Website – andere Version“ wählen",
+        "Description": "Die Version, die „Update“ holt, bei „Swatted-Website“. Server und Spieler brauchen dieselbe Version. Nach dem Ändern auf „Update“ klicken. Fehlt eine Version in der Liste: „Neueste“ holt immer die neueste",
         "Keywords": "version,spielversion,update",
         "FieldName": "GameVersion",
         "InputType": "enum",
@@ -264,20 +279,6 @@
         }
     },
     {
-        "DisplayName": "Andere Spielversion",
-        "Category": "Swatted:stadia_controller",
-        "Subcategory": "Download:download:3",
-        "Description": "Nur bei „Swatted-Website – andere Version“: die Versionsnummer, z. B. 0.15.0",
-        "Keywords": "version,spielversion",
-        "FieldName": "GameVersionOther",
-        "InputType": "text",
-        "ParamFieldName": "GameVersionOther",
-        "IncludeInCommandLine": false,
-        "DefaultValue": "",
-        "Placeholder": "z. B. 0.15.0",
-        "EnumValues": {}
-    },
-    {
         "DisplayName": "Server-Schlüssel",
         "Category": "Swatted:stadia_controller",
         "Subcategory": "Download:download:3",
@@ -288,34 +289,6 @@
         "ParamFieldName": "ServerKey",
         "IncludeInCommandLine": false,
         "DefaultValue": "",
-        "EnumValues": {}
-    },
-    {
-        "DisplayName": "Download-Adresse (Linux)",
-        "Category": "Swatted:stadia_controller",
-        "Subcategory": "Download:download:3",
-        "Description": "Nur bei „Von der Download-Adresse“: direkter Download-Link auf Swatted-<Version>-dedicated-server-linux.zip, z. B. ein Nextcloud-Freigabelink mit /download am Ende",
-        "Keywords": "download,url,linux",
-        "FieldName": "DownloadUrlLinux",
-        "InputType": "url",
-        "ParamFieldName": "DownloadUrlLinux",
-        "IncludeInCommandLine": false,
-        "DefaultValue": "",
-        "Placeholder": "https://…/Swatted-0.15.0-dedicated-server-linux.zip",
-        "EnumValues": {}
-    },
-    {
-        "DisplayName": "Download-Adresse (Windows)",
-        "Category": "Swatted:stadia_controller",
-        "Subcategory": "Download:download:3",
-        "Description": "Nur bei „Von der Download-Adresse“: direkter Download-Link auf Swatted-<Version>-dedicated-server-windows.zip (nur für AMP unter Windows)",
-        "Keywords": "download,url,windows",
-        "FieldName": "DownloadUrlWindows",
-        "InputType": "url",
-        "ParamFieldName": "DownloadUrlWindows",
-        "IncludeInCommandLine": false,
-        "DefaultValue": "",
-        "Placeholder": "https://…/Swatted-0.15.0-dedicated-server-windows.zip",
         "EnumValues": {}
     }
 ]
