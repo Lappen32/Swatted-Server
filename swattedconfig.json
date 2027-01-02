@@ -29,11 +29,11 @@
         "EnumValues": {}
     },
     {
-        "DisplayName": "Plätze",
+        "DisplayName": "Maximale SWAT-Spieler",
         "Category": "Swatted:stadia_controller",
         "Subcategory": "Server:dns:1",
-        "Description": "Höchstens so viele SWAT-Spieler nimmt der Server auf (2 bis 4). Die Terroristen-Spieler haben eigene Plätze (Terroristen-Plätze)",
-        "Keywords": "max,players,spieler,plaetze",
+        "Description": "Höchstens so viele SWAT-Spieler nimmt der Server auf (2 bis 4). Die Terroristen-Spieler haben eigene Plätze (Maximale Terroristen-Plätze)",
+        "Keywords": "max,players,spieler,swat,plaetze",
         "FieldName": "maxplayers",
         "InputType": "number",
         "MinValue": "2",
@@ -45,11 +45,11 @@
         "EnumValues": {}
     },
     {
-        "DisplayName": "Terroristen-Plätze",
+        "DisplayName": "Maximale Terroristen-Plätze",
         "Category": "Swatted:stadia_controller",
         "Subcategory": "Server:dns:1",
         "Description": "Höchstens so viele Spieler auf der Terroristen-Seite nimmt der Server zusätzlich auf (0 bis 8, 0 = keine). Jeder ersetzt 3 Bots. Braucht eine Spielversion mit dieser Einstellung (nach 0.13.0); eine ältere meldet sie im Log als unbekannt und nimmt 8",
-        "Keywords": "terrorists,terroristen,plaetze",
+        "Keywords": "max,terrorists,terroristen,plaetze",
         "FieldName": "maxterrorists",
         "InputType": "number",
         "MinValue": "0",
@@ -76,11 +76,11 @@
         "EnumValues": {}
     },
     {
-        "DisplayName": "Einstellungen sperren",
+        "DisplayName": "Ingame-Einstellungen überschreiben",
         "Category": "Swatted:stadia_controller",
         "Subcategory": "Server:dns:1",
         "Description": "An: nur der Server (diese Einstellungen und die Konsole) legt Karte und Einsatz fest. Aus: der Lobby-Leiter (wer am längsten in der Lobby ist) darf sie im Spiel ändern",
-        "Keywords": "lock,sperren,leader,leiter",
+        "Keywords": "lock,sperren,ingame,ueberschreiben,leader,leiter",
         "FieldName": "locked",
         "InputType": "checkbox",
         "ParamFieldName": "locked",
@@ -264,7 +264,7 @@
         "DisplayName": "Spielversion",
         "Category": "Swatted:stadia_controller",
         "Subcategory": "Download:download:3",
-        "Description": "Die Version, die „Update“ holt, bei „Swatted-Website“. Server und Spieler brauchen dieselbe Version. Nach dem Ändern auf „Update“ klicken. Fehlt eine Version in der Liste: „Neueste“ holt immer die neueste",
+        "Description": "Die Version, die „Update“ holt, bei „Swatted-Website“. Server und Spieler brauchen dieselbe Version. Nach dem Ändern auf „Update“ klicken. Welche Version läuft, zeigt AMP nach dem Start auf der Statusseite als „Serverversion“; die neueste steht auf https://swatted.lp32.de. Fehlt eine Version in der Liste: „Neueste“ holt immer die neueste",
         "Keywords": "version,spielversion,update",
         "FieldName": "GameVersion",
         "InputType": "enum",
